@@ -22,10 +22,10 @@ configs:
 
 # Saudi Real Estate Glossary (Arabic-English)
 
-167 terms from the Saudi property market, each with the Arabic term, its usual English
+167 terms from the Saudi property market, each with the Arabic term, a common English
 rendering, a Latin transliteration and a one-line definition in both languages. Use it to
-read Arabic deeds, contracts, permits and government portals, to map Arabic column names
-in a dataset to English, or as a reference list for translation.
+read Arabic deeds and government portals, or to map Arabic column names in a dataset to
+English.
 
 | English | Arabic | Transliteration | Category | Definition |
 |---|---|---|---|---|
@@ -83,25 +83,25 @@ Double-clicking the file can show the Arabic as garbled characters.
 |---|---|
 | `id` | Stable identifier, `sre-001` to `sre-167` |
 | `term_ar` | Term in Arabic |
-| `term_en` | Usual English rendering |
+| `term_en` | A common English rendering |
 | `transliteration` | Simplified Latin transliteration |
 | `category` | One of the nine categories below |
 | `definition_en` | One-line definition in English |
 | `definition_ar` | One-line definition in Arabic |
-| `official_body` | Government body responsible for the concept, when there is a clear one (often empty) |
+| `official_body` | Government body responsible for the concept. Filled for 28 of 167 terms; empty does not mean no body is involved |
 | `source_url` | Home page of that body, set only where the link was checked to resolve (often empty) |
 
 | Category | Terms |
 |---|---|
 | property types | 26 |
 | transactions | 23 |
-| planning and permits | 22 |
-| leasing | 20 |
+| planning and permits | 23 |
+| leasing | 19 |
 | registry | 19 |
 | finance | 19 |
+| professions | 15 |
 | off-plan | 14 |
-| professions | 14 |
-| taxes | 10 |
+| taxes | 9 |
 
 ## Limits
 
@@ -114,10 +114,9 @@ Double-clicking the file can show the Arabic as garbled characters.
   body's home page, not the page of a specific rule.
 - Transliterations follow no formal scheme (not ISO 233, not ALA-LC) and are not fully
   consistent: the same long vowel can be written `ee` in one term and `i` in another.
-- Each term sits in one category, even where it could fit two (`Real estate broker` is
-  filed under leasing, `Municipal fees` under taxes).
-- `term_en` is the rendering most used in the market. The English name on a government
-  website can differ.
+- Each term has one category.
+- `term_en` is a common English rendering. The English name on a government website can
+  differ.
 
 ## Rebuild and check
 
@@ -145,7 +144,7 @@ python3 verify_urls.py      # every source_url answers with HTTP < 400
 
 ## Licence
 
-Creative Commons Attribution 4.0 International (CC BY 4.0), full text in `LICENSE`. You
+[Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You
 may share and adapt the glossary for any purpose, with attribution to Omran Intelligence.
 
 ## Related reading
